@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Connexion SQL Server</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 50px;
+            background-color: #f9f9f9;
+        }
+        form {
+            background-color: #fff;
+            padding: 20px;
+            border: 1px solid #aaa;
+            width: 350px;
+            margin: auto;
+        }
+        input[type="text"], input[type="password"] {
+            width: 95%;
+            padding: 6px;
+            margin: 5px 0;
+            border: 1px solid #aaa;
+            border-radius: 3px;
+        }
+        button {
+            padding: 6px 12px;
+            background-color: #007bff;
+            border: none;
+            color: white;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .error {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <h2 style="text-align:center;">Connexion SQL Server</h2>
+    <form method="POST">
+        <label>Serveur :</label><br>
+        <input type="text" name="server" value="192.168.2.102" required><br>
+        <label>Base de données :</label><br>
+        <input type="text" name="database" value="RapideService26" required><br>
+        <label>Login :</label><br>
+        <input type="text" name="uid" value="sa" required><br>
+        <label>Mot de passe :</label><br>
+        <input type="password" name="pwd" required><br><br>
+        <button type="submit">Connexion</button>
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            <div class="error">{{ messages[0] }}</div>
+          {% endif %}
+        {% endwith %}
+    </form>
+</body>
+</html>

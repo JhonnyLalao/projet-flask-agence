@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Liste des Agences</title>
+    <style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f9f9f9;
+}
+
+h1, h2 {
+    color: #333;
+}
+
+table {
+    border-collapse: collapse;
+    width: 70%;
+    margin-bottom: 20px;
+    background-color: #fff;
+}
+
+table th, table td {
+    border: 1px solid #aaa;
+    padding: 8px 12px;
+    text-align: left;
+}
+
+table th {
+    background-color: #555;
+    color: white;
+}
+
+table tr:nth-child(even) {
+    background-color: #eee;
+}
+
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+form {
+    background-color: #fff;
+    padding: 15px;
+    border: 1px solid #aaa;
+    width: 400px;
+}
+
+form input[type="text"],
+form input[type="number"] {
+    width: 95%;
+    padding: 6px;
+    margin: 5px 0;
+    border: 1px solid #aaa;
+    border-radius: 3px;
+}
+
+form button {
+    padding: 6px 12px;
+    background-color: #28a745;
+    border: none;
+    color: white;
+    border-radius: 3px;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #218838;
+}
+</style>
+
+</head>
+<body>
+    <h1>Liste des Agences</h1>
+    <p>
+    <a href="{{ url_for('logout') }}" 
+       style="padding: 6px 12px; background-color: #dc3545; color: white; border-radius: 3px; text-decoration:none;">
+        Déconnecter
+    </a>
+</p>
+
+
+    <table border="1">
+        <tr>
+            <th>NumD</th>
+            <th>Abrev</th>
+            <th>Destination</th>
+            <th>Actions</th>
+        </tr>
+        {% for agence in agences %}
+        <tr>
+            <td>{{ agence.NumD }}</td>
+            <td>{{ agence.Abrev }}</td>
+            <td>{{ agence.Destination }}</td>
+            <td>
+                <a href="{{ url_for('edit_agence', numd=agence.NumD) }}">Modifier</a> |
+                <a href="{{ url_for('delete_agence', numd=agence.NumD) }}"
+                        onclick="return confirm('Voulez-vous vraiment supprimer cette agence ?');">
+                        Supprimer
+                </a>
+
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h2>Ajouter une nouvelle agence</h2>
+    <form method="POST" action="{{ url_for('add_agence') }}">
+        NumD: <input type="number" name="NumD" required><br>
+        Abrev: <input type="text" name="Abrev" required><br>
+        Destination: <input type="text" name="Destination"><br>
+        <button type="submit">Ajouter</button>
+    </form>
+</body>
+</html>

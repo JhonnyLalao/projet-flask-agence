@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Liste des agences</title>
+<style>
+    table, th, td {
+        border: 1px solid black;
+        border-collapse: collapse;
+    }
+    th, td {
+        padding: 6px 24px;
+        color: black;       /* couleur du texte */
+        background-color: #f2f2f2; /* couleur de fond des cellules */
+    }
+    body {
+        font-family: Arial, sans-serif; /* police plus lisible */
+    }
+</style>
+
+</head>
+<body>
+    <h1>Liste des agences</h1>
+
+    <table>
+        <tr>
+            <th>NumD</th>
+            <th>Abrev</th>
+            <th>Destination</th>
+        </tr>
+        {% for agence in agences %}
+        <tr>
+            <td>{{ agence.NumD }}</td>
+            <td>{{ agence.Abrev }}</td>
+            <td>{{ agence.Destination }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>
